@@ -1,0 +1,236 @@
+/* ==========================================================================
+   1. RESET E VARIABILI GLOBALI
+   ========================================================================== */
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --primary-color: #4f46e5;
+  /* Viola moderno per i pulsanti principali */
+  --primary-hover: #4338ca;
+  --danger-color: #ef4444;
+  /* Rosso per eliminare */
+  --danger-hover: #dc2626;
+  --success-color: #10b981;
+  /* Verde per lo stato "Letto" */
+  --warning-color: #f59e0b;
+  /* Arancione per "Non letto" */
+  --card-bg: #ffffff;
+  --border-radius: 12px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   2. HEADER E PULSANTI PRINCIPALI
+   ========================================================================== */
+h1 {
+  margin-bottom: 1.5rem;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+#btn-nuovo-libro {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+
+#btn-nuovo-libro:hover {
+  background-color: var(--primary-hover);
+}
+
+#btn-nuovo-libro:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   3. GRIGLIA E CARD DEI LIBRI
+   ========================================================================== */
+#libreria-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.book-card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.book-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+  color: #111827;
+}
+
+.book-card p {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  color: #4b5563;
+}
+
+.book-card strong {
+  color: #1f2937;
+}
+
+/* Gestione dinamica dei bottoni e dello stato dentro le card */
+.book-card button {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.5rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-toggle-letto {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.btn-toggle-letto:hover {
+  background-color: #e5e7eb;
+}
+
+.btn-rimuovi {
+  background-color: #fee2e2;
+  color: var(--danger-color);
+}
+
+.btn-rimuovi:hover {
+  background-color: #fca5a5;
+  color: white;
+}
+
+/* Stylizzare il testo dello stato in base al valore */
+.stato-testo {
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* Se il testo contiene "Letto" (grazie al ternario in JS) cambia aspetto visivo tramite regole opzionali, 
+   ma per semplicità puoi lasciarlo così o gestirlo via JS aggiungendo classi specifiche */
+
+/* ==========================================================================
+   4. MODALE E FORM (<dialog>)
+   ========================================================================== */
+dialog {
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  max-width: 450px;
+  width: 90%;
+  margin: auto;
+  /* Centra la modale sullo schermo */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Sfondo scuro dietro la modale */
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  /* Effetto sfocato sullo sfondo */
+}
+
+#form-libro h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+#form-libro label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+#form-libro input[type="text"],
+#form-libro input[type="number"] {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+#form-libro input[type="text"]:focus,
+#form-libro input[type="number"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+/* Layout per la checkbox */
+#form-libro input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+
+/* Bottoni del Form */
+#form-libro button[type="submit"] {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+#form-libro button[type="submit"]:hover {
+  background-color: var(--primary-hover);
+}
+
+#btn-chiudi {
+  background-color: transparent;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+#btn-chiudi:hover {
+  background-color: #f9fafb;
+  color: #374151;
+}

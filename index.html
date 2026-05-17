@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <title>La Mia Libreria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>La Mia Libreria</h1>
+  <button id="btn-nuovo-libro">Aggiungi Nuovo Libro</button>
+
+  <div id="libreria-container"></div>
+
+  <dialog id="dialog-libro">
+    <form id="form-libro">
+      <h2>Inserisci i dettagli del libro</h2>
+
+      <label for="titolo">Titolo:</label>
+      <input type="text" id="titolo" required><br><br>
+
+      <label for="autore">Autore:</label>
+      <input type="text" id="autore" required><br><br>
+
+      <label for="pagine">Pagine:</label>
+      <input type="number" id="pagine" required><br><br>
+
+      <label for="letto">Letto:</label>
+      <input type="checkbox" id="letto"><br><br>
+
+      <button type="submit">Salva Libro</button>
+      <button type="button" id="btn-chiudi">Annulla</button>
+    </form>
+  </dialog>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
